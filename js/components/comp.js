@@ -248,6 +248,7 @@ export function loadHeader(containerID = null) {
         nameEl.title = user.email;
       }
       checkAdminRole(user);
+      maybeShowTransitionNotice();
       const logoutBtn = document.getElementById("logout-btn-header");
       if (logoutBtn) {
         // ✅ 중복 바인딩 방지: addEventListener 대신 onclick 덮어쓰기
@@ -948,6 +949,86 @@ export function toggleFade(el, show) {
       }
     }, 190); // 200ms보다 살짝 짧게 잡아 깜빡임 방지
   }
+}
+
+// ---------------- 새 프로그램 전환 안내 모달 ----------------
+const TRANSITION_NOTICE_HIDE_KEY = "notice:posTransition:hideUntil";
+const TRANSITION_NOTICE_HIDE_MS = 24 * 60 * 60 * 1000;
+const TRANSITION_SURVEY_URL = "https://forms.gle/7EsmSfsagQ3BNvyY7";
+let __transitionNoticeShown = false;
+
+function isTransitionNoticeHidden() {
+  try {
+    const until = Number(localStorage.getItem(TRANSITION_NOTICE_HIDE_KEY));
+    return Number.isFinite(until) && until > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+// 로그인 뒤 페이지마다 한 번 띄움. "하루 동안 보지 않기"는 이 브라우저에서 24시간 숨김.
+function maybeShowTransitionNotice() {
+  if (__transitionNoticeShown || isTransitionNoticeHidden()) return;
+  __transitionNoticeShown = true;
+
+  const bullet = (text) =>
+    `<li class="flex gap-2"><span aria-hidden="true">•</span><span>${text}</span></li>`;
+
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.innerHTML = `
+    <div class="modal-content max-h-[85vh] overflow-y-auto" aria-labelledby="transition-notice-title">
+      <div class="p-8 pb-0 text-center">
+        <h4 id="transition-notice-title" class="text-[20px] font-bold text-slate-900 dark:text-white leading-tight">푸드마켓 POS가 새 프로그램으로 바뀌어요</h4>
+      </div>
+      <div class="p-8 text-left text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed space-y-4">
+        <p>지금 쓰는 웹 사이트는 Google 보안 정책과 사용량 제한 관계로 곧 종료됩니다.
+        PC에 설치하는 새 프로그램으로 새로이 제작될 예정이며, 설치 방법은 사이트 관리자에게 문의해주세요.</p>
+        <div>
+          <p class="font-bold text-slate-800 dark:text-slate-200 mb-1">달라지는 기능</p>
+          <ul class="space-y-1">
+            ${bullet("화면과 기능은 지금과 거의 같습니다.")}
+            ${bullet("기록은 1년이 아닌 3년까지 보관되며, 외부 저장이 아닌 컴퓨터 자체에 저장됩니다.")}
+          </ul>
+        </div>
+        <p><span class="font-bold text-slate-800 dark:text-slate-200">전환 날짜:</span> 2027년 1월 중.</p>
+        <p>새 프로그램에 있었으면 하는 기능이나 불편했던 점을 설문으로 알려 주세요.</p>
+      </div>
+      <div class="p-6 pt-0 flex flex-col gap-3">
+        <a href="${TRANSITION_SURVEY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-primary w-full !rounded-2xl no-underline" data-act="survey">설문 참여하기</a>
+        <button type="button" class="btn btn-md btn-light w-full !rounded-2xl" data-act="hide-day">하루 동안 보지 않기</button>
+        <button type="button" class="btn btn-md btn-light w-full !rounded-2xl" data-act="close">닫기</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    try {
+      detachA11y?.();
+    } catch {}
+    overlay.remove();
+  };
+  const detachA11y = attachModalA11y(overlay, { onEsc: close });
+
+  overlay.addEventListener("click", (e) => {
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (act === "hide-day") {
+      try {
+        localStorage.setItem(
+          TRANSITION_NOTICE_HIDE_KEY,
+          String(Date.now() + TRANSITION_NOTICE_HIDE_MS),
+        );
+      } catch {}
+      close();
+    } else if (act === "close" || act === "survey" || e.target === overlay) {
+      // 설문 링크는 새 탭에서 열리고, 이 안내는 이 페이지에서만 닫힘
+      close();
+    }
+  });
 }
 
 // ---------------- Admin Summary Modal (TDS 리팩토링) ----------------
