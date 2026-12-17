@@ -992,7 +992,7 @@ function maybeShowTransitionNotice() {
             ${bullet("기록은 1년이 아닌 3년까지 보관되며, 외부 저장이 아닌 컴퓨터 자체에 저장됩니다.")}
           </ul>
         </div>
-        <p><span class="font-bold text-slate-800 dark:text-slate-200">전환 날짜:</span> 2027년 1월 중.</p>
+        <p><span class="font-bold text-slate-800 dark:text-slate-200">전환 날짜:</span> 2027년 1월 중 (개발 현황에 따라 변동됨)</p>
       </div>
       <div class="p-6 pt-0 flex flex-col gap-3">
         <a href="${TRANSITION_SURVEY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-primary w-full !rounded-2xl no-underline" data-act="survey">설문 참여하기</a>
