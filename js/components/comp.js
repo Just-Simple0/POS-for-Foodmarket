@@ -982,8 +982,9 @@ function maybeShowTransitionNotice() {
         <h4 id="transition-notice-title" class="text-[20px] font-bold text-slate-900 dark:text-white leading-tight">푸드마켓 POS가 새 프로그램으로 바뀌어요</h4>
       </div>
       <div class="p-8 text-left text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed space-y-4">
-        <p>지금 쓰는 웹 사이트는 Google 보안 정책과 사용량 제한 관계로 곧 종료됩니다.
-        PC에 설치하는 새 프로그램으로 새로이 제작될 예정이며, 설치 방법은 사이트 관리자에게 문의해주세요.</p>
+        <p>지금 쓰는 웹 사이트는 Google 보안 정책과 사용량 제한 관계로 곧 종료됩니다.</p>
+        <p>현재 PC에 설치하는 프로그램으로 새로 개발하고 있으며, 개발 과정에서 추가되었으면 하는 기능이나 지금 불편했던 점이 있다면 아래 설문에 남겨 주세요.</p>
+        <p>설치 방법은 이후 사이트 개발자에게 문의해 주세요.</p>
         <div>
           <p class="font-bold text-slate-800 dark:text-slate-200 mb-1">달라지는 기능</p>
           <ul class="space-y-1">
@@ -992,7 +993,6 @@ function maybeShowTransitionNotice() {
           </ul>
         </div>
         <p><span class="font-bold text-slate-800 dark:text-slate-200">전환 날짜:</span> 2027년 1월 중.</p>
-        <p>새 프로그램에 있었으면 하는 기능이나 불편했던 점을 설문으로 알려 주세요.</p>
       </div>
       <div class="p-6 pt-0 flex flex-col gap-3">
         <a href="${TRANSITION_SURVEY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-primary w-full !rounded-2xl no-underline" data-act="survey">설문 참여하기</a>
