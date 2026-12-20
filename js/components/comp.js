@@ -982,7 +982,7 @@ function maybeShowTransitionNotice() {
       </div>
       <div class="p-8 text-left text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed space-y-4">
         <p>지금 쓰는 웹 사이트는 Google 보안 정책과 개인정보 보호를 위해 곧 종료됩니다.</p>
-        <p>현재 PC에 설치하는 프로그램으로 새로 개발하고 있으며, 개발 과정에서 추가되었으면 하는 기능이나 지금 불편했던 점이 있다면 아래 설문에 남겨 주세요.</p>
+        <p>현재 PC에 설치하는 프로그램으로 새로이 개발하고 있으며, 개발 과정에서 추가되었으면 하는 기능이나 현재 불편한 점이 있다면 아래 설문에 남겨 주세요.</p>
         <p>설치 방법은 이후 사이트 개발자에게 문의해 주세요.</p>
         <p><span class="font-bold text-slate-800 dark:text-slate-200">전환 날짜:</span> 2027년 1월 중 (개발 현황에 따라 변동됨)</p>
       </div>
