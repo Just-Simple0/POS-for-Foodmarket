@@ -41,6 +41,7 @@ body.pn{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Asta Sans 
 .pn-list li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:4px;background:var(--leaf)}
 .pn-list b{color:var(--forest)}
 
+.pn-list kbd,.pn-key kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border-radius:6px;background:var(--surface);border:1px solid var(--line3);box-shadow:inset 0 -2px 0 var(--btnh);font:inherit;font-size:12.5px;font-weight:700;color:var(--mut);vertical-align:1px}
 .pn-steps{margin:8px 0 0;padding-left:24px;display:grid;gap:6px}
 .pn-steps b{color:var(--forest)}
 
