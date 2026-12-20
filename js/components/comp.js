@@ -989,7 +989,7 @@ function maybeShowTransitionNotice() {
       <div class="p-6 pt-0 flex flex-col gap-3">
         <div>
           <p id="transition-notice-changes" class="text-[14px] font-bold text-slate-800 dark:text-slate-200">달라지는 점 보기</p>
-          <p class="text-[13px] text-slate-500 dark:text-slate-400">사무직은 담당자, 관리직은 책임자로 이름이 바뀌어요. 새 탭에서 열려요.</p>
+          <p class="text-[13px] text-slate-500 dark:text-slate-400">User는 담당자, Admin은 책임자로 이름이 바뀌어요. 새 탭에서 열려요.</p>
         </div>
         <div class="grid grid-cols-2 gap-3" role="group" aria-labelledby="transition-notice-changes">
           <a href="${TRANSITION_NOTES_STAFF_URL}" target="_blank" rel="noopener" class="btn btn-md btn-primary-weak w-full !rounded-2xl no-underline" data-act="notes">담당자용</a>
