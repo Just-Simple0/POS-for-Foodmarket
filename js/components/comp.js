@@ -955,6 +955,8 @@ export function toggleFade(el, show) {
 const TRANSITION_NOTICE_HIDE_KEY = "notice:posTransition:hideUntil";
 const TRANSITION_NOTICE_HIDE_MS = 24 * 60 * 60 * 1000;
 const TRANSITION_SURVEY_URL = "https://forms.gle/7EsmSfsagQ3BNvyY7";
+const TRANSITION_NOTES_STAFF_URL = "/notice/new-pos-staff.html";
+const TRANSITION_NOTES_MANAGER_URL = "/notice/new-pos-manager.html";
 let __transitionNoticeShown = false;
 
 function isTransitionNoticeHidden() {
@@ -971,9 +973,6 @@ function maybeShowTransitionNotice() {
   if (__transitionNoticeShown || isTransitionNoticeHidden()) return;
   __transitionNoticeShown = true;
 
-  const bullet = (text) =>
-    `<li class="flex gap-2"><span aria-hidden="true">•</span><span>${text}</span></li>`;
-
   const overlay = document.createElement("div");
   overlay.className = "modal-overlay";
   overlay.innerHTML = `
@@ -985,21 +984,17 @@ function maybeShowTransitionNotice() {
         <p>지금 쓰는 웹 사이트는 Google 보안 정책과 사용량 제한 관계로 곧 종료됩니다.</p>
         <p>현재 PC에 설치하는 프로그램으로 새로 개발하고 있으며, 개발 과정에서 추가되었으면 하는 기능이나 지금 불편했던 점이 있다면 아래 설문에 남겨 주세요.</p>
         <p>설치 방법은 이후 사이트 개발자에게 문의해 주세요.</p>
-        <div>
-          <p class="font-bold text-slate-800 dark:text-slate-200 mb-1">달라지는 기능</p>
-          <ul class="space-y-1">
-            ${bullet("화면과 기능은 지금과 거의 같고, 화면 디자인은 보기 편하게 새로 정리됩니다.")}
-            ${bullet("기록은 1년이 아닌 3년까지 보관되며, 외부 저장이 아닌 컴퓨터 자체에 저장됩니다. 매일 밤 자동으로 백업됩니다.")}
-            ${bullet("비밀번호 없이 로그인하며, 승인된 계정은 기기를 3대까지 쓸 수 있습니다.")}
-            ${bullet("대기 중인 이용자마다 장바구니가 자동으로 유지됩니다.")}
-            ${bullet("같은 제공 기록이 두 번 저장되지 않도록 더 확실히 막고, 제공 중 이용자를 바꿀 때도 제공 제한을 다시 확인합니다.")}
-            ${bullet("통계에서 품목을 검색하고 원하는 페이지로 바로 갈 수 있습니다.")}
-            ${bullet("승인 요청은 처리된 뒤에도 기록이 남고, 내 요청과 거부 사유를 볼 수 있으며, 상품 삭제도 요청할 수 있습니다.")}
-          </ul>
-        </div>
         <p><span class="font-bold text-slate-800 dark:text-slate-200">전환 날짜:</span> 2027년 1월 중 (개발 현황에 따라 변동됨)</p>
       </div>
       <div class="p-6 pt-0 flex flex-col gap-3">
+        <div>
+          <p id="transition-notice-changes" class="text-[14px] font-bold text-slate-800 dark:text-slate-200">달라지는 점 보기</p>
+          <p class="text-[13px] text-slate-500 dark:text-slate-400">사무직은 담당자, 관리직은 책임자로 이름이 바뀌어요. 새 탭에서 열려요.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3" role="group" aria-labelledby="transition-notice-changes">
+          <a href="${TRANSITION_NOTES_STAFF_URL}" target="_blank" rel="noopener" class="btn btn-md btn-primary-weak w-full !rounded-2xl no-underline" data-act="notes">담당자용</a>
+          <a href="${TRANSITION_NOTES_MANAGER_URL}" target="_blank" rel="noopener" class="btn btn-md btn-primary-weak w-full !rounded-2xl no-underline" data-act="notes">책임자용</a>
+        </div>
         <a href="${TRANSITION_SURVEY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-primary w-full !rounded-2xl no-underline" data-act="survey">설문 참여하기</a>
         <button type="button" class="btn btn-md btn-light w-full !rounded-2xl" data-act="hide-day">하루 동안 보지 않기</button>
         <button type="button" class="btn btn-md btn-light w-full !rounded-2xl" data-act="close">닫기</button>
@@ -1029,8 +1024,13 @@ function maybeShowTransitionNotice() {
         );
       } catch {}
       close();
-    } else if (act === "close" || act === "survey" || e.target === overlay) {
-      // 설문 링크는 새 탭에서 열리고, 이 안내는 이 페이지에서만 닫힘
+    } else if (
+      act === "close" ||
+      act === "survey" ||
+      act === "notes" ||
+      e.target === overlay
+    ) {
+      // 설문·달라지는 점 링크는 새 탭에서 열리고, 이 안내는 이 페이지에서만 닫힘
       close();
     }
   });
