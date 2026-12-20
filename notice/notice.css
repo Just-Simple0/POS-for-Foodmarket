@@ -1,0 +1,85 @@
+/* 새 POS 전환 안내(패치노트) 전용. 색·글꼴은 새 프로그램 4판(k4.css)과 같게 맞춤 */
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body.pn{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Asta Sans Variable","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.pn *{box-sizing:border-box}
+.pn-foot a,.pn-list a{color:var(--pine);text-underline-offset:3px}
+.pn-foot a:hover,.pn-list a:hover{color:var(--forest)}
+.pn :focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-radius:6px}
+.pn-wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+.pn-top{background:var(--forest);color:var(--on);padding:44px 0 0}
+.pn-kicker{margin:0 0 6px;color:var(--leaf);font-weight:800;font-size:14px;letter-spacing:.02em}
+.pn-top h1{margin:0;font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
+.pn-lead{margin:14px 0 0;max-width:720px;color:var(--on-soft);font-size:17px}
+.pn-lead p{margin:0 0 8px}.pn-lead p:last-child{margin-bottom:0}
+.pn-date{margin:14px 0 0;display:inline-flex;gap:10px;align-items:center;background:var(--forest2);border-radius:10px;padding:6px 12px;font-size:15px}
+.pn-date b{color:var(--sprout)}
+.pn-role{display:flex;gap:6px;margin-top:28px}
+.pn-role a{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:12px 12px 0 0;color:var(--on-soft);font-weight:700;text-decoration:none;font-size:16px}
+.pn-role a:hover{color:var(--on);background:var(--forest2)}
+.pn-role a[aria-current="page"]{background:var(--bg);color:var(--forest);font-weight:800}
+
+.pn-toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.pn-toc a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--forest);font-weight:700;font-size:14.5px;text-decoration:none}
+.pn-toc a:hover{background:var(--mint)}
+
+.pn-note{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--warnbg2);color:var(--warn2);font-size:15.5px}
+.pn-note a{color:var(--warn2);font-weight:700}
+
+.pn-sec{background:var(--surface);border-radius:20px;padding:30px 34px;margin:20px 0;box-shadow:0 1px 2px var(--shadow),0 0 0 1px var(--line2)}
+.pn-sec>h2{margin:0 0 14px;font-size:25px;line-height:1.35;font-weight:800;letter-spacing:-.03em;color:var(--forest)}
+.pn-sec>h2 small{margin-left:10px;font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0}
+.pn-sec>h3{margin:26px 0 8px;font-size:19px;font-weight:800;color:var(--forest)}
+.pn-intro{margin:0 0 14px;color:var(--ink2)}
+
+.pn-key{list-style:none;margin:0;padding:0;counter-reset:k;display:grid;gap:12px}
+.pn-key li{counter-increment:k;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface2)}
+.pn-key li::before{content:counter(k);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:14px;background:var(--forest);color:var(--on);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.pn-key b{color:var(--forest)}
+
+.pn-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.pn-list li{position:relative;padding-left:22px}
+.pn-list li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:4px;background:var(--leaf)}
+.pn-list b{color:var(--forest)}
+
+.pn-list kbd,.pn-key kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border-radius:6px;background:var(--surface);border:1px solid var(--line3);box-shadow:inset 0 -2px 0 var(--btnh);font:inherit;font-size:12.5px;font-weight:700;color:var(--mut);vertical-align:1px}
+.pn-steps{margin:8px 0 0;padding-left:24px;display:grid;gap:6px}
+.pn-steps b{color:var(--forest)}
+
+/* 화면 그림: 1920px 시안을 칸 너비에 맞춰 줄임(--z는 notice.js가 정함) */
+.shot{margin:20px 0}
+.shot-frame{--z:.5;position:relative;border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 6px 20px var(--shadow2);cursor:zoom-in}
+.shot-frame .scr{zoom:var(--z);margin:0}
+.shot figcaption{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:8px;color:var(--mut);font-size:14px;line-height:1.55}
+.shot-open{flex:none;height:32px;padding:0 12px;border:0;border-radius:9px;background:var(--btn);color:var(--forest);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.shot-open:hover{background:var(--btnh)}
+.pn-pair{display:grid;grid-template-columns:1fr;gap:4px}
+@media (min-width:900px){.pn-pair{grid-template-columns:1fr 1fr;gap:20px}}
+
+.pn-table-wrap{overflow-x:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.pn-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+.pn-table th,.pn-table td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line2)}
+.pn-table thead th{background:var(--surface2);color:var(--mut);font-size:13.5px;font-weight:700}
+.pn-table tbody th{font-weight:700;color:var(--forest);white-space:nowrap}
+.pn-table tbody tr:last-child>*{border-bottom:0}
+.pn-table td:last-child{color:var(--ink)}
+.pn-table td:nth-child(2){color:var(--mut)}
+
+.pn-foot{margin:28px 0 56px;color:var(--mut);font-size:15px}
+.pn-foot p{margin:4px 0}
+
+.pn-zoom{width:calc(100vw - 24px);max-width:none;height:calc(100vh - 24px);max-height:none;padding:0;border:0;border-radius:16px;background:var(--bg);box-shadow:0 20px 60px var(--shadow4)}
+.pn-zoom::backdrop{background:var(--scrim)}
+.pn-zoom form{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px;background:var(--bg)}
+.pn-zoom-close{height:38px;padding:0 14px;border:0;border-radius:10px;background:var(--forest);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
+.pn-zoom-close kbd{margin-left:6px;font:inherit;font-size:12px;opacity:.8}
+.pn-zoom-body{--z:1;padding:0 12px 12px}
+.pn-zoom-body .scr{zoom:var(--z);margin:0}
+
+@media (max-width:640px){
+  .pn-top{padding-top:32px}.pn-top h1{font-size:27px}
+  .pn-sec{padding:22px 18px;border-radius:16px}
+  .pn-sec>h2 small{display:block;margin:2px 0 0}
+  .pn-role a{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
