@@ -11,6 +11,7 @@ body.pn{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Asta Sans 
 .pn-kicker{margin:0 0 6px;color:var(--leaf);font-weight:800;font-size:14px;letter-spacing:.02em}
 .pn-top h1{margin:0;font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
 .pn-lead{margin:14px 0 0;max-width:720px;color:var(--on-soft);font-size:17px}
+.pn-lead p{margin:0 0 8px}.pn-lead p:last-child{margin-bottom:0}
 .pn-date{margin:14px 0 0;display:inline-flex;gap:10px;align-items:center;background:var(--forest2);border-radius:10px;padding:6px 12px;font-size:15px}
 .pn-date b{color:var(--sprout)}
 .pn-role{display:flex;gap:6px;margin-top:28px}
