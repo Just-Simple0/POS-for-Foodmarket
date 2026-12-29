@@ -1,0 +1,28 @@
+# main에 병합되면 Firebase Hosting(실제 사이트)에 올린다.
+# Hosting만 올리고 firestore.rules, 인덱스는 건드리지 않는다.
+name: Deploy to Firebase Hosting on merge
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_POS_FOR_FOODMARKET }}
+          projectId: pos-for-foodmarket
+          channelId: live
