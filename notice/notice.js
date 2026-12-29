@@ -3,6 +3,8 @@
   const dlg = document.querySelector(".pn-zoom");
   if (!dlg || typeof dlg.showModal !== "function") return;
   const body = dlg.querySelector(".pn-zoom-body");
+  const label = (fig) => "크게 보기: " + (fig.querySelector(".shot-cap")?.textContent || "화면");
+  document.querySelectorAll(".shot").forEach((f) => f.querySelector(".shot-open")?.setAttribute("aria-label", label(f)));
   const open = (fig) => {
     const src = fig.querySelector("img");
     if (!src) return;
@@ -11,7 +13,7 @@
     img.alt = src.alt;
     img.style.setProperty("--w", src.getAttribute("width") + "px");
     body.replaceChildren(img);
-    dlg.setAttribute("aria-label", "크게 보기: " + (fig.querySelector(".shot-cap")?.textContent || "화면"));
+    dlg.setAttribute("aria-label", label(fig));
     dlg.showModal();
   };
   document.addEventListener("click", (e) => {

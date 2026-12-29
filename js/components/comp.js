@@ -702,7 +702,7 @@ function getFocusableEls(root) {
   ).filter((el) => el.offsetParent !== null);
 }
 
-function attachModalA11y(overlay, { onEsc } = {}) {
+function attachModalA11y(overlay, { onEsc, focusDialog = false } = {}) {
   const dialog =
     overlay.querySelector(".modal-content") || overlay.firstElementChild;
   if (dialog) {
@@ -716,7 +716,7 @@ function attachModalA11y(overlay, { onEsc } = {}) {
   // 열릴 때 포커스 이동
   setTimeout(() => {
     const focusables = getFocusableEls(overlay);
-    if (focusables[0]) focusables[0].focus();
+    if (focusables[0] && !focusDialog) focusables[0].focus();
     else dialog?.focus?.();
   }, 0);
 
@@ -737,7 +737,11 @@ function attachModalA11y(overlay, { onEsc } = {}) {
     const last = focusables[focusables.length - 1];
     const active = document.activeElement;
     if (e.shiftKey) {
-      if (active === first || !overlay.contains(active)) {
+      if (
+        active === first ||
+        active === dialog ||
+        !overlay.contains(active)
+      ) {
         e.preventDefault();
         last.focus();
       }
@@ -975,6 +979,7 @@ function maybeShowTransitionNotice() {
 
   const overlay = document.createElement("div");
   overlay.className = "modal-overlay";
+  overlay.dataset.transitionNotice = "";
   overlay.innerHTML = `
     <div class="modal-content max-h-[85vh] overflow-y-auto" aria-labelledby="transition-notice-title">
       <div class="p-8 pb-0 text-center">
@@ -1012,7 +1017,11 @@ function maybeShowTransitionNotice() {
     } catch {}
     overlay.remove();
   };
-  const detachA11y = attachModalA11y(overlay, { onEsc: close });
+  // 입력하던 Enter(바코드 스캐너 포함)가 첫 링크를 열지 않도록 단추가 아닌 안내 상자에 포커스
+  const detachA11y = attachModalA11y(overlay, {
+    onEsc: close,
+    focusDialog: true,
+  });
 
   overlay.addEventListener("click", (e) => {
     const act = e.target.closest("[data-act]")?.dataset.act;
@@ -1070,7 +1079,11 @@ export function openAdminPendingSummaryModal({
   const footer = `<button id="admin-pending-close" class="btn btn-md btn-light flex-1 !rounded-2xl">닫기</button>`;
 
   const modal = createModalBase("관리자 확인 필요", content, footer);
-  document.body.appendChild(modal);
+  // 전환 안내가 떠 있으면 그 아래에 둔다(안내를 닫으면 보임)
+  document.body.insertBefore(
+    modal,
+    document.querySelector("body > [data-transition-notice]"),
+  );
   const close = () => modal.remove();
   modal.querySelector("#admin-pending-close").addEventListener("click", close);
   modal.addEventListener("click", (e) => {
